@@ -1,0 +1,82 @@
+`timescale 1ns/1ps
+
+module alu_4bit_tb;
+
+    reg  [3:0] A;
+    reg  [3:0] B;
+    reg  [2:0] opcode;
+
+    wire [3:0] result;
+    wire       carry;
+    wire       zero;
+
+    // Instantiate ALU
+    alu_4bit uut (
+        .A(A),
+        .B(B),
+        .opcode(opcode),
+        .result(result),
+        .carry(carry),
+        .zero(zero)
+    );
+
+    initial begin
+
+        // Create waveform
+        $dumpfile("alu_4bit.vcd");
+        $dumpvars(0, alu_4bit_tb);
+
+        // Display header
+        $display("------------------------------------------------");
+        $display("       4-BIT ALU TESTBENCH");
+        $display("------------------------------------------------");
+        $display("A     B     OP     RESULT   CARRY   ZERO");
+        $display("------------------------------------------------");
+
+        // Addition: 5 + 3 = 8
+        A = 4'b0101;
+        B = 4'b0011;
+        opcode = 3'b000;
+        #10;
+
+        // Subtraction: 5 - 3 = 2
+        opcode = 3'b001;
+        #10;
+
+        // AND: 5 & 3 = 1
+        opcode = 3'b010;
+        #10;
+
+        // OR: 5 | 3 = 7
+        opcode = 3'b011;
+        #10;
+
+        // XOR: 5 ^ 3 = 6
+        opcode = 3'b100;
+        #10;
+
+        // NOT A: ~5 = 10
+        opcode = 3'b101;
+        #10;
+
+        // Increment A: 5 + 1 = 6
+        opcode = 3'b110;
+        #10;
+
+        // Decrement A: 5 - 1 = 4
+        opcode = 3'b111;
+        #10;
+
+        // Display final results
+        $display("------------------------------------------------");
+
+        $finish;
+    end
+
+    // Monitor all changes
+    initial begin
+        $monitor("A=%b  B=%b  OP=%b  RESULT=%b  CARRY=%b  ZERO=%b",
+                 A, B, opcode, result, carry, zero);
+    end
+
+endmodule

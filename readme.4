@@ -1,0 +1,129 @@
+# 4-Bit ALU using Verilog
+
+## Project Description
+
+This project implements a 4-bit Arithmetic Logic Unit (ALU) using Verilog HDL.
+
+An ALU is a digital circuit that performs arithmetic and logical operations on binary data.
+
+This ALU accepts two 4-bit inputs, A and B, and performs different operations based on a 3-bit opcode.
+
+## Features
+
+- 4-bit input operands
+- 4-bit output result
+- 3-bit operation selector
+- Arithmetic operations
+- Logical operations
+- Carry flag
+- Zero flag
+- Verilog testbench
+- Simulation waveform
+
+## File Organization
+
+4-bit-alu-verilog/
+│
+├── README.md
+│
+├── src/
+│   └── alu_4bit.v
+│
+├── testbench/
+│   └── alu_4bit_tb.v
+│
+└── output/
+    └── output.txt
+
+## Inputs
+
+| Input | Size | Description |
+|------|------|-------------|
+| A | 4-bit | First operand |
+| B | 4-bit | Second operand |
+| opcode | 3-bit | Selects ALU operation |
+
+## Outputs
+
+| Output | Size | Description |
+|--------|------|-------------|
+| result | 4-bit | Operation result |
+| carry | 1-bit | Carry output |
+| zero | 1-bit | Indicates result is zero |
+
+## Operations
+
+| Opcode | Operation | Description |
+|--------|-----------|-------------|
+| 000 | A + B | Addition |
+| 001 | A - B | Subtraction |
+| 010 | A & B | AND |
+| 011 | A \| B | OR |
+| 100 | A ^ B | XOR |
+| 101 | ~A | NOT |
+| 110 | A + 1 | Increment |
+| 111 | A - 1 | Decrement |
+
+## Example
+
+For:
+
+A = 0101 = 5
+B = 0011 = 3
+
+Addition:
+
+0101 + 0011 = 1000
+
+Therefore:
+
+Result = 1000
+Carry = 0
+Zero = 0
+
+## Simulation
+
+This project can be simulated using:
+
+- Icarus Verilog
+- ModelSim
+- QuestaSim
+- Vivado
+
+### Icarus Verilog
+
+Compile:
+
+iverilog -o alu_sim src/alu_4bit.v testbench/alu_4bit_tb.v
+
+Run:
+
+vvp alu_sim
+
+View waveform:
+
+gtkwave alu_4bit.vcd
+
+## Applications
+
+- Digital processors
+- Microcontrollers
+- CPUs
+- Digital signal processing
+- Computer architecture
+- FPGA projects
+- ECE laboratory projects
+
+## Learning Outcomes
+
+This project helps in understanding:
+
+- Combinational logic
+- Arithmetic operations
+- Logic operations
+- Multiplexing
+- Verilog case statements
+- Testbench development
+- Simulation and waveform analysis
+
+## mounitha
